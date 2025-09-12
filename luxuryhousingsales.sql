@@ -4,20 +4,22 @@ drop table house_price_prediction;
 ALTER TABLE house_price_prediction DROP COLUMN AVG_TRAFFIC_TIME_MIN;
 ALTER TABLE house_price_prediction DROP COLUMN PURCHASE_QUARTER;
 select *,(((TICKET_PRICE_CR)*10000000/UNIT_SIZE_SQFT)) AS PRICE_PER_SQFT FROM house_price_prediction;
+--SQL STATEMENTS
+--1
 select BOOKING_STATUS,count(BOOKING_STATUS) as Booking_count ,MICRO_MARKET, QUARTER from house_price_prediction group by  BOOKING_STATUS,MICRO_MARKET,QUARTER order by QUARTER  ;
+--2
 SELECT DEVELOPER_NAME,SUM(TICKET_PRICE_CR) AS TOTAL_TICKET_SALES ,AVG(TICKET_PRICE_CR) AS AVG_TICKET_SIZE FROM house_price_prediction GROUP BY DEVELOPER_NAME ORDER BY TOTAL_TICKET_SALES DESC;
-SELECT AMENITY_SCORE,DEVELOPER_NAME,count(Property_ID) as Project_count,
-    (SUM(CASE WHEN BOOKING_STATUS = 'Booked' THEN 1 ELSE 0 END) * 1.0 
-     / COUNT(*)) * 100 AS booking_success_rate
-FROM house_price_prediction group by AMENITY_SCORE ,DEVELOPER_NAME;
+--3
 select MICRO_MARKET,DEVELOPER_NAME (SUM(CASE WHEN BOOKING_STATUS = 'Booked' THEN 1 ELSE 0 END) * 1.0 
      / COUNT(*)) * 100 AS booking_success_rate;
+--4
 SELECT 
     BOOKING_STATUS,MICRO_MARKET,
     COUNT(*) AS total_bookings,
     ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentage
 FROM house_price_prediction
 GROUP BY BOOKING_STATUS,MICRO_MARKET;
+--5
 SELECT 
     POSSESSION_STATUS,
     COUNT(*) AS total_bookings,
@@ -27,6 +29,7 @@ SELECT
     ) AS booking_success_rate
 FROM house_price_prediction
 GROUP BY POSSESSION_STATUS;
+--6
 SELECT
     amenity_score,DEVELOPER_NAME,
     COUNT(*) AS project_count,
@@ -34,13 +37,19 @@ SELECT
 FROM house_price_prediction
 GROUP BY amenity_score,DEVELOPER_NAME
 ORDER BY amenity_score;
+--7
 select MICRO_MARKET, 
 CONFIGURATION, SUM(CASE WHEN BOOKING_STATUS = 'Booked' THEN 1 ELSE 0 END) AS Booking_count from house_price_prediction group by CONFIGURATION,MICRO_MARKET;
+--8
 select MICRO_MARKET,SALES_CHANNEL,CONNECTIVITY_SCORE,
 SUM(CASE WHEN BOOKING_STATUS = 'Booked' THEN 1 ELSE 0 END) AS Booking_count from house_price_prediction   group by MICRO_MARKET ,SALES_CHANNEL,CONNECTIVITY_SCORE  order by CONNECTIVITY_SCORE desc;
+--9
 select DEVELOPER_NAME as Builder,sum(TICKET_PRICE_CR)as Total_sales,QUARTER,YEAR from house_price_prediction group by Builder,YEAR,QUARTER;
+--10
 select BUYER_TYPE,POSSESSION_STATUS,BOOKING_STATUS,NRI_BUYER,LOCALITY_INFRA_SCORE from house_price_prediction;
+--11
 select MICRO_MARKET,DEVELOPER_NAME,POSSESSION_STATUS from house_price_prediction;
+--12
 SELECT 
     DEVELOPER_NAME,
     SUM(CASE WHEN BOOKING_STATUS = 'Booked' THEN TICKET_PRICE_CR ELSE 0 END) AS total_revenue_cr,
